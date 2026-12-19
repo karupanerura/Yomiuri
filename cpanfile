@@ -15,6 +15,8 @@ requires 'List::MoreUtils';
 requires 'Log::Minimal';
 requires 'Module::Find';
 requires 'Plack::Loader';
+requires 'Plack::Middleware::ReverseProxy';
+requires 'Plack::Middleware::Session';
 requires 'Plack::Util';
 requires 'Scalar::Util';
 requires 'String::CamelCase';
