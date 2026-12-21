@@ -1,6 +1,8 @@
 requires 'Amon2';
 requires 'Amon2::Declare';
 requires 'Amon2::Web';
+requires 'Amon2::Plugin::Web::CSRFDefender';
+requires 'Amon2::Plugin::Web::FillInFormLite';
 requires 'Amon2::Web::Dispatcher::RouterSimple';
 requires 'Router::Simple';
 requires 'Class::Accessor::Lite';
