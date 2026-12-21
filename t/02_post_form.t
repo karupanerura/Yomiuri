@@ -38,13 +38,20 @@ write_file(File::Spec->catfile($dir, 'template', 'index.tx'), <<'TEMPLATE');
 TEMPLATE
 
 chdir $dir or die $!;
-my $app = Plack::Util::load_psgi(File::Spec->catfile($dir, '.yomiuri', 'app.psgi'));
+my $app = eval { Plack::Util::load_psgi(File::Spec->catfile($dir, '.yomiuri', 'app.psgi')) };
+unless ($app) {
+    my $err = $@;
+    chdir $cwd;    # so that tempdir can be cleaned up
+    die $err;
+}
+
 test_psgi $app, sub {
     my $cb  = shift;
     my $res = $cb->(GET '/');
     is $res->code, 200, 'the page with a POST form renders'
         or diag $res->content;
-    like $res->content, qr/name="csrf_token"/, 'CSRFDefender adds its token to the form';
+    like $res->content, qr{<form method="post" action="/"><input type="submit" /></form>},
+        'the form is rendered as written, as in the published HTML';
 };
 chdir $cwd;
 
