@@ -24,9 +24,6 @@ sub psgi_path { File::Spec->catfile(Yomiuri::Utils::search_project_dir(), '.yomi
 # load plugins
 __PACKAGE__->load_plugins(
     'Web::FillInFormLite',
-    'Web::CSRFDefender' => +{
-        post_only => 1,
-    },
 );
 
 # for your security

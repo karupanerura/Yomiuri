@@ -20,7 +20,7 @@ sub load_file {
 sub load {
     my ($class, $source) = @_;
     my ($config, $err) = TOML::from_toml($source);
-    die $err if defined $err;
+    die $err if $err;
 
     my $config_class = exists $config->{config_class} ?
         delete $config->{config_class}:

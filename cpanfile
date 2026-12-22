@@ -1,7 +1,9 @@
 requires 'Amon2';
 requires 'Amon2::Declare';
 requires 'Amon2::Web';
+requires 'Amon2::Plugin::Web::FillInFormLite';
 requires 'Amon2::Web::Dispatcher::RouterSimple';
+requires 'Router::Simple';
 requires 'Class::Accessor::Lite';
 requires 'Class::Load';
 requires 'Data::Section::Simple';
@@ -16,7 +18,6 @@ requires 'Log::Minimal';
 requires 'Module::Find';
 requires 'Plack::Loader';
 requires 'Plack::Middleware::ReverseProxy';
-requires 'Plack::Middleware::Session';
 requires 'Plack::Util';
 requires 'Scalar::Util';
 requires 'String::CamelCase';
@@ -37,5 +38,7 @@ on configure => sub {
 };
 
 on test => sub {
+    requires 'HTTP::Request::Common';
+    requires 'Plack::Test';
     requires 'Test::More';
 };
